@@ -1,6 +1,9 @@
 name: CI
 
 on:
+  # The auto-merge sweep merges with GITHUB_TOKEN, which triggers no
+  # workflow, then dispatches this so main gets a CI run.
+  workflow_dispatch:
   push:
     branches: [master]
   pull_request:
