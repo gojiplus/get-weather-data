@@ -8,7 +8,7 @@ module-name = "get_weather_data"
 [project]
 name = "get-weather-data"
 version = "6.1.0"
-description = "Get historical weather data for US ZIP codes from NOAA stations"
+description = "Historical daily weather for US ZIP codes or coordinates from NOAA stations, in Python or a no-code app"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -56,6 +56,8 @@ get-weather = "get_weather_data.cli:main"
 Homepage = "https://github.com/soodoku/get-weather-data"
 Repository = "https://github.com/soodoku/get-weather-data"
 Issues = "https://github.com/soodoku/get-weather-data/issues"
+Documentation = "https://gojiplus.github.io/get-weather-data/"
+Changelog = "https://github.com/gojiplus/get-weather-data/blob/master/CHANGELOG.md"
 
 [tool.ruff]
 line-length = 88
