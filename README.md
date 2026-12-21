@@ -1,4 +1,4 @@
-# Get Weather Data
+# get-weather-data: historical daily weather for US ZIP codes from NOAA stations
 
 [![PyPI Version](https://img.shields.io/pypi/v/get-weather-data.svg)](https://pypi.python.org/pypi/get-weather-data)
 [![CI](https://github.com/gojiplus/get-weather-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gojiplus/get-weather-data/actions/workflows/ci.yml)
