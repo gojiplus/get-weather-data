@@ -120,9 +120,9 @@ exclude = '\.venv|tests|docs'
 
 [dependency-groups]
 dev = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "pyright>=1.1.390",
-    "pydoclint>=0.5",
+    "pydoclint>=0.12.1",
     "pre-commit>=4",
     { include-group = "test" },
 ]
