@@ -268,7 +268,7 @@ class Weather:
         start_date: str | date,
         end_date: str | date | None = None,
         elements: list[str] | None = None,
-    ) -> "pd.DataFrame":
+    ) -> "pd.DataFrame":  # noqa: UP037 - pandas is optional at runtime
         """Get weather for a location as a pandas DataFrame.
 
         One row per day, metadata columns followed by the weather value
@@ -335,7 +335,7 @@ class Weather:
         location: LocationInput,
         start_date: str | date,
         end_date: str | date | None = None,
-    ) -> "pd.DataFrame":
+    ) -> "pd.DataFrame":  # noqa: UP037 - pandas is optional at runtime
         """Get hourly observations as a pandas DataFrame.
 
         One row per hour, metadata columns followed by the value columns
