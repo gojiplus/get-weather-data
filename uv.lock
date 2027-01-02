@@ -445,9 +445,9 @@ provides-extras = ["fast", "pandas", "grid", "parquet"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "duckdb", specifier = ">=1.0" },
-    { name = "netcdf4", specifier = ">=1.6" },
-    { name = "pandas", specifier = ">=2.0" },
+    { name = "duckdb", specifier = ">=1.4.2" },
+    { name = "netcdf4", specifier = ">=1.7.2" },
+    { name = "pandas", specifier = ">=2.3.3" },
     { name = "pre-commit", specifier = ">=4" },
     { name = "pyarrow", specifier = ">=27.0.0" },
     { name = "pydoclint", specifier = ">=0.12.1" },
@@ -457,8 +457,8 @@ dev = [
     { name = "pytest-mock", specifier = ">=3.12" },
     { name = "respx", specifier = ">=0.21" },
     { name = "ruff", specifier = ">=0.17.8" },
-    { name = "scipy", specifier = ">=1.11" },
-    { name = "xarray", specifier = ">=2024.0" },
+    { name = "scipy", specifier = ">=1.16.1" },
+    { name = "xarray", specifier = ">=2025.1.2" },
 ]
 docs = [
     { name = "furo" },
@@ -468,16 +468,16 @@ docs = [
     { name = "sphinx-copybutton" },
 ]
 test = [
-    { name = "duckdb", specifier = ">=1.0" },
-    { name = "netcdf4", specifier = ">=1.6" },
-    { name = "pandas", specifier = ">=2.0" },
+    { name = "duckdb", specifier = ">=1.4.2" },
+    { name = "netcdf4", specifier = ">=1.7.2" },
+    { name = "pandas", specifier = ">=2.3.3" },
     { name = "pyarrow", specifier = ">=27.0.0" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=6" },
     { name = "pytest-mock", specifier = ">=3.12" },
     { name = "respx", specifier = ">=0.21" },
-    { name = "scipy", specifier = ">=1.11" },
-    { name = "xarray", specifier = ">=2024.0" },
+    { name = "scipy", specifier = ">=1.16.1" },
+    { name = "xarray", specifier = ">=2025.1.2" },
 ]
 
 [[package]]

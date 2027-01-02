@@ -11,13 +11,10 @@ import shutil
 import time
 from dataclasses import dataclass
 from datetime import date
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 from get_weather_data.core.config import get_config
 from get_weather_data.core.download import download_with_retry
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 logger = logging.getLogger("get_weather_data")
 

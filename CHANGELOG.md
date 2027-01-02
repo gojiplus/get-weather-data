@@ -7,7 +7,9 @@ Notable changes to get-weather-data. Versions follow the git tags.
 ## [6.2.0] - 2027-01-02
 
 - Require Python 3.14 or later. Optional data formats now require
-  PyArrow 27, SciPy 1.16.1 and pandas 2.3.3 or later.
+  PyArrow 27, SciPy 1.16.1, pandas 2.3.3, xarray 2025.1.2, netCDF4 1.7.2
+  and DuckDB 1.4.2 or later.
+- Restore signature inspection on Python 3.14 without requiring optional imports.
 - Close worker SQLite connections at thread exit. Active workers can
   reconnect after `Database.close()`.
 

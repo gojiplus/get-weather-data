@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import logging
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, TypeVar
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from typing import Any, TypeVar
 
 # Constants for distance calculation
 NAUTICAL_MILE_PER_LAT = 60.00721

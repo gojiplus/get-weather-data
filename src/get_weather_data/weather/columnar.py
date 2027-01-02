@@ -40,7 +40,7 @@ def query_weather(
     sql: str,
     tables: dict[str, str] | None = None,
     as_frame: bool = False,
-) -> list[dict[str, Any]] | pd.DataFrame:
+) -> "list[dict[str, Any]] | pd.DataFrame":  # noqa: UP037 - optional dependency
     """Run a SQL query over Parquet files with DuckDB.
 
     Each entry in ``tables`` is registered as a view of that name over

@@ -5,15 +5,13 @@ import logging
 import sqlite3
 import threading
 import weakref
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from get_weather_data.core.config import get_config
 from get_weather_data.core.distance import Station
-
-if TYPE_CHECKING:
-    from collections.abc import Generator
 
 logger = logging.getLogger("get_weather_data")
 
