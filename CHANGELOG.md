@@ -4,6 +4,10 @@ Notable changes to get-weather-data. Versions follow the git tags.
 
 ## [Unreleased]
 
+## [6.2.0] - 2027-01-02
+
+- Require Python 3.14 or later.
+
 Changed
 
 - Build backend switched from hatchling + uv-dynamic-versioning to

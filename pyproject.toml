@@ -7,7 +7,7 @@ module-name = "get_weather_data"
 
 [project]
 name = "get-weather-data"
-version = "6.1.0"
+version = "6.2.0"
 description = "Historical daily weather for US ZIP codes or coordinates from NOAA stations, in Python or a no-code app"
 readme = "README.md"
 license = "MIT"
