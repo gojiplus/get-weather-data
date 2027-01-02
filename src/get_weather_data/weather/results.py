@@ -1,15 +1,12 @@
 """Weather result type and the single assembly/conversion boundary."""
 
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from datetime import date as date_type
+from datetime import datetime
 
 from get_weather_data.weather.units import ELEMENTS, Units, convert
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
-    from datetime import date as date_type
-    from datetime import datetime
 
 
 @dataclass

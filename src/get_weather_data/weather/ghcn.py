@@ -196,10 +196,8 @@ def _year_connection(year: int, db_path: Path) -> sqlite3.Connection:
 def close_year_connections() -> None:
     """Close this thread's cached read-only GHCN connections.
 
-    The pool is thread-local and otherwise lives until the thread dies,
-    at which point sqlite3 finalizes the connections itself and warns.
-    Worker threads call this on the way out; the main thread's pool is
-    closed at exit.
+    The worker pool closes its connections when the thread exits.
+    The main thread also calls this function at interpreter shutdown.
     """
     pool: _YearPool | None = getattr(_connections, "pool", None)
     if pool is not None:

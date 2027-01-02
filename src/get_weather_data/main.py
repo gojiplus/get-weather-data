@@ -31,7 +31,7 @@ from get_weather_data.weather.units import ELEMENTS, Source, Units
 if TYPE_CHECKING:
     import pandas as pd
 
-    from get_weather_data.weather.location import LocationInput
+from get_weather_data.weather.location import LocationInput
 
 logger = logging.getLogger("get_weather_data")
 
