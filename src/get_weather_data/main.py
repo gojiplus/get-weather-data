@@ -18,7 +18,6 @@ from get_weather_data.stations import (
 from get_weather_data.weather.batch import process_csv as _process_csv
 from get_weather_data.weather.gridded import GriddedLookup
 from get_weather_data.weather.hourly import HourlyLookup
-from get_weather_data.weather.location import LocationInput
 from get_weather_data.weather.lookup import WeatherLookup
 from get_weather_data.weather.online import OnlineLookup
 from get_weather_data.weather.results import (
@@ -31,6 +30,8 @@ from get_weather_data.weather.units import ELEMENTS, Source, Units
 
 if TYPE_CHECKING:
     import pandas as pd
+
+    from get_weather_data.weather.location import LocationInput
 
 logger = logging.getLogger("get_weather_data")
 
@@ -267,7 +268,7 @@ class Weather:
         start_date: str | date,
         end_date: str | date | None = None,
         elements: list[str] | None = None,
-    ) -> "pd.DataFrame":
+    ) -> pd.DataFrame:
         """Get weather for a location as a pandas DataFrame.
 
         One row per day, metadata columns followed by the weather value
@@ -334,7 +335,7 @@ class Weather:
         location: LocationInput,
         start_date: str | date,
         end_date: str | date | None = None,
-    ) -> "pd.DataFrame":
+    ) -> pd.DataFrame:
         """Get hourly observations as a pandas DataFrame.
 
         One row per hour, metadata columns followed by the value columns
@@ -363,7 +364,7 @@ class Weather:
         start_date: str | date,
         end_date: str | date,
         elements: list[str] | None = None,
-    ) -> "Coverage":
+    ) -> Coverage:
         """Report how well a location is covered over a date range.
 
         Runs the same lookups as ``get_range`` and summarizes, per

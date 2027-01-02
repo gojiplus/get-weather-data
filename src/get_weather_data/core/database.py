@@ -4,13 +4,15 @@ import contextlib
 import logging
 import sqlite3
 import threading
-from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from get_weather_data.core.config import get_config
 from get_weather_data.core.distance import Station
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 logger = logging.getLogger("get_weather_data")
 
@@ -72,7 +74,7 @@ class Database:
             conn.close()
         self._local.conn = None
 
-    def __enter__(self) -> "Database":
+    def __enter__(self) -> Database:
         """Enter a context that closes the database on exit."""
         return self
 

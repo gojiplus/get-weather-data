@@ -6,9 +6,11 @@ Everything internal converts to metric (°C, mm, m/s) exactly once and
 imperial (°F, in, mph) is derived from metric on request.
 """
 
-from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 Units = Literal["metric", "imperial"]
 Source = Literal["station", "grid", "auto"]

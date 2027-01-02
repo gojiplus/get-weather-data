@@ -1,12 +1,15 @@
 """Weather result type and the single assembly/conversion boundary."""
 
 from collections import Counter
-from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import date as date_type
-from datetime import datetime
+from typing import TYPE_CHECKING
 
 from get_weather_data.weather.units import ELEMENTS, Units, convert
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from datetime import date as date_type
+    from datetime import datetime
 
 
 @dataclass
@@ -170,7 +173,7 @@ class Coverage:
         return self.available.get(element_field, 0) / self.total_days
 
 
-def summarize_coverage(results: Sequence["WeatherResult"]) -> Coverage:
+def summarize_coverage(results: Sequence[WeatherResult]) -> Coverage:
     """Summarize per-element availability across a range of results.
 
     Args:
