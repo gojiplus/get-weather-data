@@ -6,6 +6,6 @@ authors:
 - family-names: "Sood"
   given-names: "Gaurav"
 title: "Get Weather Data"
-version: 6.1.0
-date-released: 2026-07-25
+version: "6.2.0"
+date-released: 2027-01-02
 url: "https://github.com/gojiplus/get-weather-data/"

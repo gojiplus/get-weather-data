@@ -16,15 +16,13 @@ from dataclasses import dataclass
 from datetime import date
 from itertools import islice
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, TextIO
+from typing import Any, TextIO
 
 from get_weather_data.core.database import Database
 from get_weather_data.weather.lookup import WeatherLookup
+from get_weather_data.weather.results import WeatherResult
 from get_weather_data.weather.units import ELEMENTS, Units
 from get_weather_data.weather.weather_types import format_weather_types
-
-if TYPE_CHECKING:
-    from get_weather_data.weather.results import WeatherResult
 
 logger = logging.getLogger("get_weather_data")
 

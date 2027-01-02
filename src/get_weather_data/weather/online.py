@@ -10,9 +10,10 @@ GHCND station.
 
 import logging
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from get_weather_data.api.noaa import NOAAClient, StationInfo
 from get_weather_data.core.distance import meters_distance
@@ -30,9 +31,6 @@ from get_weather_data.weather.units import (
     normalize_elements,
 )
 from get_weather_data.weather.weather_types import WT_CODES
-
-if TYPE_CHECKING:
-    from collections.abc import Callable
 
 logger = logging.getLogger("get_weather_data")
 

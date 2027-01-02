@@ -4,17 +4,15 @@ Requires the ``pandas`` extra: ``pip install get-weather-data[pandas]``.
 Imports are deferred so the base package stays pandas-free.
 """
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
+from get_weather_data.weather.results import HourlyResult, WeatherResult
 from get_weather_data.weather.units import ELEMENTS
 from get_weather_data.weather.weather_types import format_weather_types
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
-
     import pandas as pd
-
-    from get_weather_data.weather.results import HourlyResult, WeatherResult
 
 # Columns emitted before the weather values, in order.
 _META_COLUMNS = [
@@ -67,7 +65,7 @@ def _require_pandas() -> Any:
     return pd
 
 
-def results_to_frame(results: Sequence[WeatherResult]) -> pd.DataFrame:
+def results_to_frame(results: Sequence[WeatherResult]) -> "pd.DataFrame":  # noqa: UP037 - optional dependency
     """Convert weather results to a tidy DataFrame.
 
     One row per result (per date), with metadata columns followed by the
@@ -107,7 +105,7 @@ def results_to_frame(results: Sequence[WeatherResult]) -> pd.DataFrame:
     return frame
 
 
-def result_to_frame(result: WeatherResult) -> pd.DataFrame:
+def result_to_frame(result: WeatherResult) -> "pd.DataFrame":  # noqa: UP037 - optional dependency
     """Convert a single weather result to a one-row DataFrame.
 
     Args:
@@ -145,7 +143,7 @@ _HOURLY_VALUES = [
 ]
 
 
-def hourly_results_to_frame(results: Sequence[HourlyResult]) -> pd.DataFrame:
+def hourly_results_to_frame(results: Sequence[HourlyResult]) -> "pd.DataFrame":  # noqa: UP037 - optional dependency
     """Convert hourly results to a tidy DataFrame.
 
     One row per hour, metadata columns followed by the value columns.

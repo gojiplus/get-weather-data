@@ -7,7 +7,7 @@ module-name = "get_weather_data"
 
 [project]
 name = "get-weather-data"
-version = "6.1.0"
+version = "6.2.0"
 description = "Historical daily weather for US ZIP codes or coordinates from NOAA stations, in Python or a no-code app"
 readme = "README.md"
 license = "MIT"
@@ -54,9 +54,9 @@ parquet = [
 get-weather = "get_weather_data.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/soodoku/get-weather-data"
-Repository = "https://github.com/soodoku/get-weather-data"
-Issues = "https://github.com/soodoku/get-weather-data/issues"
+Homepage = "https://github.com/gojiplus/get-weather-data"
+Repository = "https://github.com/gojiplus/get-weather-data"
+Issues = "https://github.com/gojiplus/get-weather-data/issues"
 Documentation = "https://gojiplus.github.io/get-weather-data/"
 Changelog = "https://github.com/gojiplus/get-weather-data/blob/master/CHANGELOG.md"
 
@@ -131,12 +131,12 @@ test = [
     "pytest-cov>=6",
     "pytest-mock>=3.12",
     "respx>=0.21",
-    "scipy>=1.11",  # exercises the optional KDTree fast path
-    "pandas>=2.0",  # exercises the optional get_frame path
-    "xarray>=2024.0",  # exercises the optional gridded backend
-    "netCDF4>=1.6",
+    "scipy>=1.16.1",  # exercises the optional KDTree fast path
+    "pandas>=2.3.3",  # exercises the optional get_frame path
+    "xarray>=2025.1.2",  # exercises the optional gridded backend
+    "netCDF4>=1.7.2",
     "pyarrow>=27.0.0",  # exercises the optional Parquet export path
-    "duckdb>=1.0",  # exercises the optional DuckDB query path
+    "duckdb>=1.4.2",  # exercises the optional DuckDB query path
 ]
 docs = [
     "sphinx>=8",

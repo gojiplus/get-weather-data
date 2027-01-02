@@ -8,16 +8,13 @@ import logging
 import os
 import sqlite3
 import threading
-from typing import TYPE_CHECKING
+from datetime import date
+from pathlib import Path
 
 from get_weather_data.core.cache import is_fresh, year_is_immutable
 from get_weather_data.core.config import get_config
 from get_weather_data.core.download import download_with_retry
 from get_weather_data.weather.weather_types import WT_CODES
-
-if TYPE_CHECKING:
-    from datetime import date
-    from pathlib import Path
 
 logger = logging.getLogger("get_weather_data")
 
@@ -196,10 +193,8 @@ def _year_connection(year: int, db_path: Path) -> sqlite3.Connection:
 def close_year_connections() -> None:
     """Close this thread's cached read-only GHCN connections.
 
-    The pool is thread-local and otherwise lives until the thread dies,
-    at which point sqlite3 finalizes the connections itself and warns.
-    Worker threads call this on the way out; the main thread's pool is
-    closed at exit.
+    The worker pool closes its connections when the thread exits.
+    The main thread also calls this function at interpreter shutdown.
     """
     pool: _YearPool | None = getattr(_connections, "pool", None)
     if pool is not None:

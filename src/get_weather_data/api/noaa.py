@@ -8,14 +8,12 @@ second and 10,000 requests per day.
 import logging
 import time
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from datetime import date
+from typing import Any
 
 import httpx
 
 from get_weather_data.core.config import get_config
-
-if TYPE_CHECKING:
-    from datetime import date
 
 logger = logging.getLogger("get_weather_data")
 

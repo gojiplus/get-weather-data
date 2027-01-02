@@ -1,5 +1,10 @@
 """Tests for database operations."""
 
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
 from get_weather_data.core.database import Database
 from get_weather_data.core.distance import Station
 
@@ -102,3 +107,23 @@ class TestDatabase:
         assert len(closest) == 2
         assert closest[0] == ("USC00011084", 100)
         assert closest[1] == ("USW00013894", 50000)
+
+
+def test_worker_connection_closed_at_thread_exit(tmp_path):
+    """A finished batch should not retain a connection until database close."""
+    db = Database(tmp_path / "worker.sqlite")
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        conn = pool.submit(db._get_connection).result()
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        conn.execute("SELECT 1")
+
+
+def test_worker_reconnects_after_close(tmp_path):
+    """Closing from another thread must invalidate all thread-local handles."""
+    db = Database(tmp_path / "worker.sqlite")
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        conn = pool.submit(db._get_connection).result()
+        db.close()
+        with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+            conn.execute("SELECT 1")
+        assert pool.submit(db.execute, "SELECT 1").result() == [(1,)]

@@ -31,7 +31,7 @@ from get_weather_data.weather.units import ELEMENTS, Source, Units
 if TYPE_CHECKING:
     import pandas as pd
 
-    from get_weather_data.weather.location import LocationInput
+from get_weather_data.weather.location import LocationInput
 
 logger = logging.getLogger("get_weather_data")
 
@@ -268,7 +268,7 @@ class Weather:
         start_date: str | date,
         end_date: str | date | None = None,
         elements: list[str] | None = None,
-    ) -> pd.DataFrame:
+    ) -> "pd.DataFrame":  # noqa: UP037 - pandas is optional at runtime
         """Get weather for a location as a pandas DataFrame.
 
         One row per day, metadata columns followed by the weather value
@@ -335,7 +335,7 @@ class Weather:
         location: LocationInput,
         start_date: str | date,
         end_date: str | date | None = None,
-    ) -> pd.DataFrame:
+    ) -> "pd.DataFrame":  # noqa: UP037 - pandas is optional at runtime
         """Get hourly observations as a pandas DataFrame.
 
         One row per hour, metadata columns followed by the value columns

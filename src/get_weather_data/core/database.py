@@ -4,21 +4,28 @@ import contextlib
 import logging
 import sqlite3
 import threading
+import weakref
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from get_weather_data.core.config import get_config
 from get_weather_data.core.distance import Station
-
-if TYPE_CHECKING:
-    from collections.abc import Generator
 
 logger = logging.getLogger("get_weather_data")
 
 # Version of the closest-station index layout/semantics. v4 fixed the
 # KDTree distance math; older indexes carry wrong distances.
 INDEX_VERSION = 4
+
+
+class _WorkerConnection:
+    """Close the handle when its thread exits or the database closes."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self.conn = conn
+        self.close = weakref.finalize(self, conn.close)
 
 
 class Database:
@@ -37,10 +44,7 @@ class Database:
         # connections across Database instances pointing at different
         # files within the same thread
         self._local = threading.local()
-        # close() must reach every thread's connection, not just the caller's.
-        # A thread-local alone leaks any connection opened by a worker thread,
-        # because that thread's slot is invisible from here.
-        self._connections: list[sqlite3.Connection] = []
+        self._connections: weakref.WeakSet[_WorkerConnection] = weakref.WeakSet()
         self._connections_lock = threading.Lock()
         db_path = get_config().database_path if path is None else Path(path)
         self.path = db_path
@@ -50,16 +54,17 @@ class Database:
 
     def _get_connection(self) -> sqlite3.Connection:
         """Get thread-local database connection."""
-        if not hasattr(self._local, "conn") or self._local.conn is None:
-            self._local.conn = sqlite3.connect(
-                self.path, check_same_thread=False, timeout=30.0
-            )
-            self._local.conn.execute("PRAGMA journal_mode=WAL")
-            self._local.conn.execute("PRAGMA synchronous=NORMAL")
-            self._local.conn.execute("PRAGMA cache_size=10000")
+        handle: _WorkerConnection | None = getattr(self._local, "handle", None)
+        if handle is None or not handle.close.alive:
+            conn = sqlite3.connect(self.path, check_same_thread=False, timeout=30.0)
+            handle = _WorkerConnection(conn)
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+            conn.execute("PRAGMA cache_size=10000")
             with self._connections_lock:
-                self._connections.append(self._local.conn)
-        return self._local.conn  # type: ignore[no-any-return]
+                self._connections.add(handle)
+                self._local.handle = handle
+        return handle.conn
 
     @contextmanager
     def connection(self) -> Generator[sqlite3.Connection]:
@@ -69,10 +74,9 @@ class Database:
     def close(self) -> None:
         """Close every connection this database has opened, on any thread."""
         with self._connections_lock:
-            connections, self._connections = self._connections, []
-        for conn in connections:
-            conn.close()
-        self._local.conn = None
+            for handle in list(self._connections):
+                handle.close()
+            self._connections.clear()
 
     def __enter__(self) -> Database:
         """Enter a context that closes the database on exit."""
