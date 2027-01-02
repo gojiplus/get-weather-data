@@ -16,13 +16,15 @@ from dataclasses import dataclass
 from datetime import date
 from itertools import islice
 from pathlib import Path
-from typing import Any, TextIO
+from typing import TYPE_CHECKING, Any, TextIO
 
 from get_weather_data.core.database import Database
 from get_weather_data.weather.lookup import WeatherLookup
-from get_weather_data.weather.results import WeatherResult
 from get_weather_data.weather.units import ELEMENTS, Units
 from get_weather_data.weather.weather_types import format_weather_types
+
+if TYPE_CHECKING:
+    from get_weather_data.weather.results import WeatherResult
 
 logger = logging.getLogger("get_weather_data")
 
@@ -58,7 +60,7 @@ _INT_COLUMNS = frozenset({"station_distance_meters", "stations_considered"})
 
 def _parquet_schema(
     passthrough: list[str], include_weather_types: bool, explain: bool
-) -> "Any":
+) -> Any:
     """Build the pyarrow schema for the batch Parquet output."""
     import pyarrow as pa
 
@@ -78,7 +80,7 @@ class _CsvSink:
 
     def __init__(
         self,
-        outfile: "TextIO",
+        outfile: TextIO,
         input_fieldnames: list[str],
         include_weather_types: bool,
         explain: bool,
@@ -92,7 +94,7 @@ class _CsvSink:
         outfile.flush()
 
     def write_row(
-        self, row_data: dict[str, str], result: "WeatherResult | None", error: str
+        self, row_data: dict[str, str], result: WeatherResult | None, error: str
     ) -> None:
         """Append one output row."""
         row_data.update(_result_to_dict(result, error, self._iwt, self._explain))
@@ -129,7 +131,7 @@ class _ParquetSink:
         self._buffer: list[dict[str, object]] = []
 
     def write_row(
-        self, row_data: dict[str, str], result: "WeatherResult | None", error: str
+        self, row_data: dict[str, str], result: WeatherResult | None, error: str
     ) -> None:
         """Buffer one output row for the current chunk."""
         typed = _result_to_typed(result, error, self._iwt, self._explain)
@@ -345,7 +347,7 @@ def _parse_date(
             month = int(_get_column(row, month_column))
             day = int(_get_column(row, day_column))
             return date(year, month, day)
-        except (ValueError, TypeError):
+        except ValueError, TypeError:
             return None
 
     return None

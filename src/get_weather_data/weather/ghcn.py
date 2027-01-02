@@ -8,13 +8,16 @@ import logging
 import os
 import sqlite3
 import threading
-from datetime import date
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from get_weather_data.core.cache import is_fresh, year_is_immutable
 from get_weather_data.core.config import get_config
 from get_weather_data.core.download import download_with_retry
 from get_weather_data.weather.weather_types import WT_CODES
+
+if TYPE_CHECKING:
+    from datetime import date
+    from pathlib import Path
 
 logger = logging.getLogger("get_weather_data")
 

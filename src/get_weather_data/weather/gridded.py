@@ -16,7 +16,6 @@ only, and a ~2-3 day latency for the most recent days.
 
 import logging
 import math
-from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
@@ -31,6 +30,8 @@ from get_weather_data.weather.results import (
 from get_weather_data.weather.units import Units, normalize_elements
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
+
     import xarray as xr
 
 logger = logging.getLogger("get_weather_data")
@@ -73,7 +74,7 @@ def _iter_months(start: date, end: date) -> Iterator[tuple[int, int]]:
             month = 1
 
 
-def _open_opendap(year: int, month: int) -> "xr.Dataset | None":
+def _open_opendap(year: int, month: int) -> xr.Dataset | None:
     """Open one monthly nClimGrid dataset over OPeNDAP."""
     import xarray as xr
 
@@ -90,7 +91,7 @@ class GriddedLookup:
     """Look up weather for any CONUS point from the nClimGrid grid."""
 
     units: Units = "metric"
-    dataset_opener: Callable[[int, int], "xr.Dataset | None"] = _open_opendap
+    dataset_opener: Callable[[int, int], xr.Dataset | None] = _open_opendap
     zip_coordinates_loader: Callable[[], dict[str, tuple[float, float]]] = zip_centroids
     _zip_coords: dict[str, tuple[float, float]] | None = field(default=None, repr=False)
 

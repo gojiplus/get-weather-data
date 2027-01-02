@@ -1,11 +1,14 @@
 """Shared test fixtures."""
 
-from collections.abc import Generator
+from typing import TYPE_CHECKING
 
 import pytest
 
 from get_weather_data.core.database import Database
 from get_weather_data.core.distance import Station
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 
 @pytest.fixture

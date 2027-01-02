@@ -22,11 +22,12 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Atmospheric Science",
     "Typing :: Typed",
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     "click>=8.1",
     "rich>=13.0",
@@ -35,18 +36,18 @@ dependencies = [
 
 [project.optional-dependencies]
 fast = [
-    "scipy>=1.14.1",
+    "scipy>=1.16.1",
 ]
 pandas = [
-    "pandas>=2.2.3",
+    "pandas>=2.3.3",
 ]
 grid = [
     "xarray>=2025.1.2",
     "netCDF4>=1.7.2",
 ]
 parquet = [
-    "pyarrow>=18.0.0",
-    "duckdb>=1.1.1",
+    "pyarrow>=22.0.0",
+    "duckdb>=1.4.2",
 ]
 
 [project.scripts]
@@ -61,7 +62,7 @@ Changelog = "https://github.com/gojiplus/get-weather-data/blob/master/CHANGELOG.
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 extend-exclude = ["app"]
 
 [tool.ruff.lint]

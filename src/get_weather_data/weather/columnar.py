@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     import pandas as pd
 
 
-def _require_duckdb() -> "Any":
+def _require_duckdb() -> Any:
     """Import duckdb or raise a helpful error.
 
     Returns:
@@ -40,7 +40,7 @@ def query_weather(
     sql: str,
     tables: dict[str, str] | None = None,
     as_frame: bool = False,
-) -> "list[dict[str, Any]] | pd.DataFrame":
+) -> list[dict[str, Any]] | pd.DataFrame:
     """Run a SQL query over Parquet files with DuckDB.
 
     Each entry in ``tables`` is registered as a view of that name over

@@ -2,11 +2,14 @@
 
 import logging
 import zipfile
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from get_weather_data.core.cache import ensure_fresh_download, is_fresh
 from get_weather_data.core.config import get_config
 from get_weather_data.core.database import Database
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 logger = logging.getLogger("get_weather_data")
 

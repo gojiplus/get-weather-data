@@ -7,11 +7,14 @@ exact values, and skip (not fail) on transient network/token errors.
 
 import os
 from datetime import date, timedelta
+from typing import TYPE_CHECKING
 
 import pytest
 
 from get_weather_data import Weather
-from get_weather_data.weather.results import WeatherResult
+
+if TYPE_CHECKING:
+    from get_weather_data.weather.results import WeatherResult
 
 pytestmark = pytest.mark.live
 
